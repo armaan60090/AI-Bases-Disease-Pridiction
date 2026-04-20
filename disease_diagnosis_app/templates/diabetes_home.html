@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Home Screening - AI Disease Diagnosis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+</head>
+<body>
+    <div class="container">
+        <div class="back-nav">
+            <a href="/diabetes-options" class="back-link">← Back to Options</a>
+        </div>
+        
+        <h1>🩸 Diabetes Home Screening</h1>
+        <p style="text-align: center; color: #e74c3c; background: #fde8e8; padding: 8px; border-radius: 8px; margin-bottom: 15px;">
+            ⚠️ Ghar baithe risk check karein — Doctor ke paas jaane se pehle
+        </p>
+        
+        <div class="info-box">
+            <h3>📋 Ghar pe kaise pata karein:</h3>
+            <ul>
+                <li><strong>🩸 Glucose:</strong> Glucose meter (₹500-1000) — pharmacy se milega</li>
+                <li><strong>📏 BMI:</strong> Weight(kg) / Height(m)² — calculate karo</li>
+                <li><strong>🎂 Age:</strong> Aapko pata hai</li>
+                <li><strong>🤰 Pregnancies:</strong> Ladies ke liye (men: 0 daalein)</li>
+                <li><strong>👨‍👩‍👧 Family History:</strong> Parents/siblings ko diabetes hai ya nahi</li>
+            </ul>
+        </div>
+        
+        <form method="POST" class="diagnosis-form">
+            <div class="form-grid">
+                <div class="form-field">
+                    <label>🩸 Glucose Level (mg/dl)</label>
+                    <input type="number" name="glucose" step="any" required placeholder="e.g., 140">
+                    <small>Normal: 70-99 | Prediabetes: 100-125 | Diabetes: 126+</small>
+                </div>
+                <div class="form-field">
+                    <label>📏 BMI (Weight in kg / Height in m²)</label>
+                    <input type="number" name="bmi" step="any" required placeholder="e.g., 25.5">
+                    <small>Normal: 18.5-24.9 | Overweight: 25-29.9 | Obese: 30+</small>
+                </div>
+                <div class="form-field">
+                    <label>🎂 Age (years)</label>
+                    <input type="number" name="age" step="any" required placeholder="e.g., 45">
+                </div>
+                <div class="form-field">
+                    <label>🤰 Pregnancies (For women)</label>
+                    <input type="number" name="pregnancies" step="any" required placeholder="e.g., 2">
+                    <small>Men ke liye 0 daalein</small>
+                </div>
+                <div class="form-field">
+                    <label>👨‍👩‍👧 Family History</label>
+                    <select name="family_history" required>
+                        <option value="0">No family history (0)</option>
+                        <option value="0.5">One parent/sibling has diabetes (0.5)</option>
+                        <option value="1">Both parents or multiple siblings have diabetes (1)</option>
+                    </select>
+                    <small>Higher value = higher genetic risk</small>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">🩸 Check Diabetes Risk</button>
+        </form>
+        
+                {% if result %}
+        <div class="result-box">
+            <h3>📊 Prediction Result:</h3>
+            <p class="result-text">{{ result }}</p>
+            
+            {% if risk_percent > 0 %}
+            <div style="margin-top: 15px;">
+                <strong>Risk Meter:</strong>
+                <div style="background: #e0e0e0; border-radius: 10px; height: 20px; margin: 8px 0;">
+                    <div style="background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); width: {{ risk_percent }}%; height: 20px; border-radius: 10px;"></div>
+                </div>
+                <span>{{ "%.1f"|format(risk_percent) }}% Risk Level</span>
+            </div>
+            {% endif %}
+            
+            {% if critical_factors %}
+            <div style="margin-top: 15px; text-align: left; background: #fff3cd; padding: 10px; border-radius: 8px;">
+                <strong>🔴 Critical Factors:</strong>
+                <ul style="margin: 5px 0 0 20px;">
+                    {% for factor in critical_factors %}
+                    <li>{{ factor }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            {% if tips %}
+            <div style="margin-top: 15px; text-align: left; background: #d1e7dd; padding: 10px; border-radius: 8px;">
+                <strong>💡 Recommendations:</strong>
+                <ul style="margin: 5px 0 0 20px;">
+                    {% for tip in tips %}
+                    <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        <div class="bottom-links">
+            <a href="/diabetes-options" class="back-link">← Back to Options</a>
+            <a href="/diabetes" class="back-link">🔬 Advanced Clinical Diagnosis (8 parameters) →</a>
+        </div>
+    </div>
+</body>
+</html>

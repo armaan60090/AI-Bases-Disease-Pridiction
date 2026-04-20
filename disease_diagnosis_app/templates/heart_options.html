@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Heart Disease - Choose Diagnosis Type</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+</head>
+<body>
+    <div class="container">
+        <div class="back-nav">
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+        
+        <header>
+            <h1>❤️ Heart Disease Diagnosis</h1>
+            <p class="subtitle">Choose your preferred diagnosis method</p>
+        </header>
+        
+        <div class="card-container">
+            <!-- Card 1: Heart Clinical -->
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h2>Clinical Diagnosis</h2>
+                <p>Complete 13-parameter clinical assessment for accurate heart disease detection.</p>
+                <ul class="feature-list">
+                    <li>✓ 13 Clinical Parameters</li>
+                    <li>✓ Lab Test Required</li>
+                    <li>✓ 88%+ Accuracy</li>
+                </ul>
+                <a href="/heart" class="btn">Start Clinical Diagnosis →</a>
+            </div>
+            
+            <!-- Card 2: Heart Home Screening -->
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h2>Home Screening</h2>
+                <p>6 easy parameters — Ghar baithe risk check karein. No lab tests needed.</p>
+                <ul class="feature-list">
+                    <li>✓ 6 Simple Parameters</li>
+                    <li>✓ Home Friendly</li>
+                    <li>✓ 82%+ Accuracy</li>
+                </ul>
+                <a href="/heart-home" class="btn">Start Home Screening →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+</head>
+<body>
+    <div class="container">
+        <h1>🩸 Diabetes Risk Assessment</h1>
+        
+        <form method="POST" class="diagnosis-form">
+            <div class="form-grid">
+                <div class="form-field"><label>Pregnancies:</label><input type="number" name="pregnancies" step="any" required></div>
+                <div class="form-field"><label>Glucose Level:</label><input type="number" name="glucose" step="any" required></div>
+                <div class="form-field"><label>Blood Pressure (mm Hg):</label><input type="number" name="bp" step="any" required></div>
+                <div class="form-field"><label>Skin Thickness (mm):</label><input type="number" name="skinthickness" step="any" required></div>
+                <div class="form-field"><label>Insulin Level:</label><input type="number" name="insulin" step="any" required></div>
+                <div class="form-field"><label>BMI:</label><input type="number" name="bmi" step="any" required></div>
+                <div class="form-field"><label>Diabetes Pedigree Function:</label><input type="number" name="dpf" step="any" required></div>
+                <div class="form-field"><label>Age:</label><input type="number" name="age" step="any" required></div>
+            </div>
+            <button type="submit" class="submit-btn">Predict Now</button>
+        </form>
+        
+               {% if result %}
+        <div class="result-box">
+            <h3>📊 Prediction Result:</h3>
+            <p class="result-text">{{ result }}</p>
+            
+            {% if risk_percent > 0 %}
+            <div style="margin-top: 15px;">
+                <strong>Risk Meter:</strong>
+                <div style="background: #e0e0e0; border-radius: 10px; height: 20px; margin: 8px 0;">
+                    <div style="background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444); width: {{ risk_percent }}%; height: 20px; border-radius: 10px;"></div>
+                </div>
+                <span>{{ "%.1f"|format(risk_percent) }}% Risk Level</span>
+            </div>
+            {% endif %}
+            
+            {% if critical_factors %}
+            <div style="margin-top: 15px; text-align: left; background: #fff3cd; padding: 10px; border-radius: 8px;">
+                <strong>🔴 Critical Factors:</strong>
+                <ul style="margin: 5px 0 0 20px;">
+                    {% for factor in critical_factors %}
+                    <li>{{ factor }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            {% if tips %}
+            <div style="margin-top: 15px; text-align: left; background: #d1e7dd; padding: 10px; border-radius: 8px;">
+                <strong>💡 Recommendations:</strong>
+                <ul style="margin: 5px 0 0 20px;">
+                    {% for tip in tips %}
+                    <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        <a href="/diabetes-options" class="back-link">← Back to Options</a>
+    </div>
+</body>
+</html>

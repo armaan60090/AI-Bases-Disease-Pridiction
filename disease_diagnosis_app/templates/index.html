@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Disease Diagnosis System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 AI Disease Diagnosis System</h1>
+            <p class="subtitle">Machine Learning Based Early Detection</p>
+        </header>
+        
+        <div class="hero">
+            <div class="hero-text">
+                <h2>Predict. Prevent. Protect.</h2>
+                <p>Advanced AI algorithms analyze medical parameters to predict Heart Disease and Diabetes risk with high accuracy.</p>
+            </div>
+        </div>
+        
+        <div class="card-container">
+            <!-- Card 1: Heart Disease -->
+            <div class="card">
+                <div class="card-icon">❤️</div>
+                <h2>Heart Disease Prediction</h2>
+                <p>Analyze 13 medical parameters including blood pressure, cholesterol, and ECG results to assess heart disease risk.</p>
+                <ul class="feature-list">
+                    <li>✓ 13 Clinical Parameters</li>
+                    <li>✓ Real Patient Data</li>
+                    <li>✓ 85%+ Accuracy</li>
+                </ul>
+                <a href="/heart-options" class="btn">Check Heart Risk →</a>
+            </div>
+            
+            <!-- Card 2: Diabetes -->
+            <div class="card">
+                <div class="card-icon">🩸</div>
+                <h2>Diabetes Prediction</h2>
+                <p>Evaluate 8 health metrics including glucose level, BMI, insulin, and family history for diabetes risk.</p>
+                <ul class="feature-list">
+                    <li>✓ 8 Health Parameters</li>
+                    <li>✓ PIMA Dataset Based</li>
+                    <li>✓ 80%+ Accuracy</li>
+                </ul>
+                <a href="/diabetes-options" class="btn">Check Diabetes Risk →</a>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <h3>📊 How It Works</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <h4>Enter Parameters</h4>
+                    <p>Fill patient medical details</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <h4>AI Analysis</h4>
+                    <p>ML model processes data</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <h4>Get Result</h4>
+                    <p>Receive risk assessment</p>
+                </div>
+            </div>
+        </div>
+        
+       <footer>
+    <p>⚠️ Disclaimer: This is an AI-assisted diagnostic tool. Always consult a doctor for medical advice.</p>
+    <p>© 2026 AI Disease Diagnosis System - Final Year Project</p>
+</footer>
+    </div>
+</body>
+</html>

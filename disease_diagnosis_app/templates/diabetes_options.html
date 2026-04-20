@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes - Choose Diagnosis Type</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+</head>
+<body>
+    <div class="container">
+        <div class="back-nav">
+            <a href="/" class="back-link">← Back to Home</a>
+        </div>
+        
+        <header>
+            <h1>🩸 Diabetes Diagnosis</h1>
+            <p class="subtitle">Choose your preferred diagnosis method</p>
+        </header>
+        
+        <div class="card-container">
+            <!-- Card 1: Diabetes Clinical -->
+            <div class="card">
+                <div class="card-icon">🔬</div>
+                <h2>Clinical Diagnosis</h2>
+                <p>Complete 8-parameter clinical assessment for accurate diabetes detection.</p>
+                <ul class="feature-list">
+                    <li>✓ 8 Health Parameters</li>
+                    <li>✓ Lab Test Required</li>
+                    <li>✓ 85%+ Accuracy</li>
+                </ul>
+                <a href="/diabetes" class="btn">Start Clinical Diagnosis →</a>
+            </div>
+            
+            <!-- Card 2: Diabetes Home Screening -->
+            <div class="card">
+                <div class="card-icon">🏠</div>
+                <h2>Home Screening</h2>
+                <p>5 easy parameters — Ghar baithe risk check karein. Glucose meter needed.</p>
+                <ul class="feature-list">
+                    <li>✓ 5 Simple Parameters</li>
+                    <li>✓ Home Friendly</li>
+                    <li>✓ 78%+ Accuracy</li>
+                </ul>
+                <a href="/diabetes-home" class="btn">Start Home Screening →</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
